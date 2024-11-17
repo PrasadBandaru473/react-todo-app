@@ -54,6 +54,7 @@ function App() {
   function deleteTask(index) {
     const newTaskList = taskList.filter((task, i) => i != index);
     setTaskList(newTaskList);
+    inputRef.current.value = "";
   }
 
   function taskCompleted(e) {
@@ -82,7 +83,7 @@ function App() {
 
   return (
     <>
-    <h1>Todo List</h1>
+      <h1>Todo List</h1>
       <input
         type="text"
         placeholder="Enter your todo"
