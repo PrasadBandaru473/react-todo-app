@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Button from "./Button";
+import PlaceItems from "./PlaceItems";
 
 function App() {
   const [taskList, setTaskList] = useState([]);
@@ -11,10 +12,11 @@ function App() {
   const [inputValue, setInputValue] = useState("");
 
   useEffect(() => {
-    if (isUpdate !== -1) {
-      inputRef.current.value = taskList[isUpdate];
-    } else {
+    if (isUpdate === -1) {
       inputRef.current.value = "";
+      setInputValue("");
+    } else {
+      inputRef.current.value = taskList[isUpdate];
     }
   }, [isUpdate, taskList]);
 
@@ -44,6 +46,7 @@ function App() {
 
   function cancelAddTask() {
     setInputValue("");
+    inputRef.current.value = "";
     setIsUpdate(-1);
   }
 
@@ -54,31 +57,11 @@ function App() {
   function deleteTask(index) {
     const newTaskList = taskList.filter((task, i) => i != index);
     setTaskList(newTaskList);
-    inputRef.current.value = "";
+    setIsUpdate(-1);
   }
 
   function taskCompleted(e) {
     e.target.classList.toggle("task-complete");
-  }
-
-  function PlaceItems() {
-    return taskList.map((task, index) => (
-      <div className="task-div" key={index}>
-        <li onDoubleClick={(e) => taskCompleted(e)}>{task}</li>
-        <div>
-          <Button
-            className="edit-button"
-            onClick={() => editTask(index)}
-            label="Edit"
-          />
-          <Button
-            className="delete-button"
-            onClick={() => deleteTask(index)}
-            label="Delete"
-          />
-        </div>
-      </div>
-    ));
   }
 
   return (
@@ -107,7 +90,14 @@ function App() {
       <div className="info-para">
         Double click on todo to toggle completion status
       </div>
-      <ul className="list-items">{PlaceItems()}</ul>
+      <ul className="list-items">
+        <PlaceItems
+          taskList={taskList}
+          editTask={editTask}
+          deleteTask={deleteTask}
+          taskCompleted={taskCompleted}
+        />
+      </ul>
     </>
   );
 }
